@@ -100,7 +100,7 @@ export const pilatesVideo = {
   poster: '/images/video-pilates.webp',
   captions: '',
   description: 'Veja uma demonstração de Pilates no reformer, um dos aparelhos usados no estúdio.',
-  transcript: 'A pessoa está deitada de costas no reformer, com os pés nas alças do aparelho. Ela dobra os joelhos, estende as pernas na diagonal e repete o movimento.',
+  transcript: 'A pessoa está deitada de costas no reformer, com os pés nas alças do aparelho. Ela flexiona os joelhos, estende as pernas na diagonal e repete o movimento.',
 }
 
 export const studioVideos = [
