@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 60">
+  <g transform="translate(3 1) scale(.34)">
+    <path fill="#45208f" d="M64 3C39 24 25 51 27 78c1 19 11 39 11 60 0 12-2 20-5 28 13-10 23-43 20-64-2-20-12-39-11-56 0-14 9-30 22-43Z"/>
+    <path fill="#45208f" d="M66 42c-12-5-23 7-22 17 1 13 14 19 25 13 9-5 11-16 5-24-2-3-5-5-8-6Zm-3 6c7-2 11 9 7 14-4 6-12 4-14-2-3-6 1-11 7-12Z"/>
+    <path fill="#00878b" d="M72 8c11 12 21 34 21 52 0 18-8 35-20 53 15-9 28-12 31-2 3 13-12 27-28 34-7 3-15 5-22 5 15-8 33-18 39-30 4-7 1-10-6-8-7 2-15 8-21 10-6 2-9-2-7-7 5-11 14-23 19-39 7-21 2-46-6-68Z"/>
+  </g>
+  <text x="48" y="34" fill="#3d1687" font-family="Arial, sans-serif" font-size="30" font-weight="900" textLength="173" lengthAdjust="spacingAndGlyphs">BANNWART</text>
+  <text x="49" y="48" fill="#3d1687" font-family="Arial, sans-serif" font-size="9.2" font-weight="700" textLength="169" lengthAdjust="spacing">PILATES &amp; FUNCIONAL</text>
+</svg>
