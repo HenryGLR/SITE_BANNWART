@@ -1,6 +1,6 @@
 # Bannwart Studio
 
-Site institucional em português para apresentar as modalidades e o estúdio da Bannwart Studio na Vila São Geraldo, em São Paulo. Desenvolvido com React, Vite, CSS e Lucide React. O build gera HTML estático com o conteúdo principal e dados estruturados, com hidratação no navegador para o menu e a galeria.
+Site institucional em português para apresentar a Bannwart Studio na Penha, em São Paulo. Desenvolvido com React, Vite, CSS e Lucide React. O build gera HTML estático para a página inicial e para `/sobre-a-fundadora/`, com metadados e dados estruturados próprios.
 
 ## Executar localmente
 
@@ -52,12 +52,12 @@ Consulte a [configuração oficial para React no Cloudflare Pages](https://devel
 
 ## Atualizar conteúdo
 
-- [src/data.js](src/data.js) concentra os dados institucionais, unidades, modalidades, imagens e FAQ.
+- [src/data.js](src/data.js) concentra os dados institucionais, da fundadora, das modalidades, das imagens, dos vídeos, dos depoimentos e do FAQ.
 - [src/components](src/components) contém os componentes compartilhados, menu, galeria e seções com conteúdo aprovado.
 - [src/styles/site.css](src/styles/site.css) contém a identidade visual e os estilos responsivos.
 - [public/images](public/images) contém as fotografias fornecidas, em WebP de 480, 800 e 1280 pixels, e um JPEG para compartilhamento social.
 - As imagens `entrada-*.webp` e `sala-pilates-tratada-*.webp` passaram por tratamento com ImageGen para reduzir reflexos e equilibrar a luz com base nas fotos fornecidas.
-- [public/videos/pilates.mp4](public/videos/pilates.mp4) é a gravação fornecida pelo estúdio. A capa foi extraída do próprio vídeo.
+- [public/videos](public/videos) reúne a demonstração no reformer e os dois vídeos da visita ao estúdio. As capas foram extraídas das gravações.
 - [scripts/build.mjs](scripts/build.mjs) gera a marcação de SEO local, Open Graph, canonical, robots, sitemap e HTML estático.
 
 Preencha o WhatsApp geral em `studio.whatsapp` e os números específicos em `locations[].whatsapp`, incluindo código do país e DDD. Os botões de agendamento passam a abrir o WhatsApp quando o número correspondente é cadastrado. Com números apenas por unidade, os botões gerais levam ao contato para escolha da unidade. Preencha `studio.instagram` com a URL oficial completa.
@@ -66,12 +66,16 @@ Para cada unidade, preencha `photo` com uma entrada de `photos` e adicione as li
 
 O FAQ aceita `{ question, answer }`. Depois de editar o conteúdo, gere um novo build.
 
+O retrato da fundadora está em `founder.portrait`. Os depoimentos são cadastrados em `testimonials` com texto, autoria e nota. Quando usar um trecho, marque `excerpt: true`.
+
 Para trocar a demonstração, coloque o vídeo autorizado em `public/videos/` e cadastre o caminho em `pilatesVideo.src`. O campo `poster` define a capa. Para uma gravação com fala, coloque as legendas em WebVTT e informe o caminho em `pilatesVideo.captions`. Use `pilatesVideo.transcript` para incluir a descrição do que é dito e dos movimentos demonstrados. O player usa controles nativos e inicia apenas quando o visitante dá play.
+
+Para atualizar a visita em vídeo, edite `studioVideos` em `src/data.js`. Cada vídeo aceita um título, uma descrição, o arquivo MP4, a capa e, se disponíveis, legendas.
 
 ## Pendências de aprovação
 
 - Arquivo original da logomarca e códigos oficiais exatos de cor. O site usa uma versão digital redesenhada a partir da placa fotografada e cores baseadas nessa referência. Para trocar o arquivo, atualize `studio.logo` e `public/favicon.svg`.
 - URL oficial do Instagram.
 - Horários e procedimento de agendamento para quem usa Wellhub Golden ou TotalPass TP2.
-- Texto institucional e diferenciais que o cliente deseja destacar.
+- Detalhes biográficos adicionais da fundadora, caso a cliente queira ampliar o perfil.
 - Domínio final para os metadados, indexação e sitemap.

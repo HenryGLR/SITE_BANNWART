@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server'
-import App from './App.jsx'
+import { SitePage } from './SitePage.jsx'
 
-export const render = () => renderToString(<App />)
-export { studio, locations, mapsLink } from './data.js'
+export const render = (page) => renderToString(<SitePage page={page} />)
+export { founder, studio, locations, mapsLink, pages } from './data.js'
 export { assetUrl } from './assetUrl.js'

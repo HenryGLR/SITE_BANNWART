@@ -2,7 +2,9 @@ export const studio = {
   name: 'Bannwart Studio',
   city: 'São Paulo',
   state: 'SP',
-  description: 'Pilates e treinamento funcional na Vila São Geraldo, em São Paulo. Aceitamos Wellhub Golden (Gympass) e TotalPass TP2. Agende pelo WhatsApp.',
+  description: 'Estúdio de Pilates na Penha desde 2014. Pilates pelo método original, treinamento funcional e reabilitação. Wellhub Golden e TotalPass TP2.',
+  since: 2014,
+  district: 'Penha',
   whatsapp: '5511975146604',
   acceptedBenefits: [
     { id: 'wellhub', name: 'Wellhub', plan: 'Golden', formerName: 'Gympass' },
@@ -13,9 +15,33 @@ export const studio = {
   differentials: [],
 }
 
+export const founder = {
+  name: 'Fabiana Bannwart',
+  path: 'sobre-a-fundadora/',
+  portrait: '/images/fabiana-bannwart.webp',
+  description: 'Fabiana Bannwart é educadora física, pós-graduada em Reabilitação, ultramaratonista e fundadora da Bannwart Studio na Penha.',
+  summary: 'Educadora física e pós-graduada em Reabilitação, com mais de 12 anos de experiência.',
+  highlights: [
+    {
+      title: 'Pilates e experiência internacional',
+      text: 'Fabiana fez sua formação em Pilates em Londres e se especializou em Pilates em cruzeiros internacionais. Atuou por três anos na Royal Caribbean.',
+    },
+    {
+      title: 'Ultramaratonas',
+      text: 'Atleta de ultramaratonas, Fabiana é tricampeã e recordista brasileira dos 1000 km Brasil.',
+    },
+  ],
+}
+
+export const pages = [
+  { id: 'home', path: '', title: 'Bannwart Studio | Pilates e Reabilitação na Penha', description: studio.description },
+  { id: 'founder', path: founder.path, title: `${founder.name} | Fundadora da Bannwart Studio`, description: founder.description },
+]
+
 export const navigation = [
   { id: 'inicio', label: 'Início' },
   { id: 'sobre', label: 'Sobre' },
+  { id: 'fundadora', label: 'Fundadora', path: founder.path },
   { id: 'modalidades', label: 'Modalidades' },
   { id: 'unidades', label: 'Localização' },
   { id: 'contato', label: 'Contato' },
@@ -34,7 +60,7 @@ export const modalities = [
   {
     id: 'pilates',
     name: 'Pilates',
-    description: 'Exercícios que combinam respiração e controle do movimento, com foco em força, mobilidade e equilíbrio.',
+    description: 'Aulas baseadas no método original de Pilates, com exercícios que combinam respiração, precisão e controle do movimento.',
     photo: photos.pilates,
   },
   {
@@ -42,6 +68,12 @@ export const modalities = [
     name: 'Treinamento funcional',
     description: 'Exercícios de força, coordenação e resistência que trabalham movimentos presentes no dia a dia.',
     photo: photos.training,
+  },
+  {
+    id: 'reabilitacao',
+    name: 'Reabilitação',
+    description: 'O estúdio também oferece atendimento em reabilitação. Converse com a equipe para conhecer o atendimento e saber como agendar.',
+    photo: photos.room,
   },
 ]
 
@@ -71,12 +103,63 @@ export const pilatesVideo = {
   transcript: 'A pessoa está deitada de costas no reformer, com os pés nas alças do aparelho. Ela dobra os joelhos, estende as pernas na diagonal e repete o movimento.',
 }
 
+export const studioVideos = [
+  {
+    id: 'visita',
+    title: 'Um passeio pelas salas',
+    description: 'Veja as salas de Pilates, os aparelhos e a área com esteiras e bicicleta.',
+    src: '/videos/estudio-2.mp4',
+    poster: '/images/estudio-visita-video.webp',
+    width: 576,
+    height: 1024,
+  },
+  {
+    id: 'funcional',
+    title: 'Espaço de treinamento funcional',
+    description: 'Veja a estrutura de treino, as barras e a área livre para os exercícios.',
+    src: '/videos/estudio-1.mp4',
+    poster: '/images/estudio-funcional-video.webp',
+    width: 576,
+    height: 768,
+  },
+]
+
 const benefitPlans = studio.acceptedBenefits.map(({ name, plan }) => `${name} ${plan}`).join(' e ')
+
+export const testimonials = [
+  {
+    name: 'Natalia Cardoso',
+    rating: 5,
+    quote: 'Aulas maravilhosas, conseguimos treinar o corpo e relaxar a mente. Fabiana e Denise nos acompanham de perto na execução de cada exercício. Mais do q recomendado.',
+  },
+  {
+    name: 'Jaqueline Batista da Silva',
+    rating: 5,
+    quote: 'Estúdio maravilhoso de pilates, aparelhos novos e bem cuidado, professora super profissional.... Minhas dores sumiram depois de começar o tratamento com mega professora Fabiana 🌹❤️',
+  },
+  {
+    name: 'Oliceia Ferreira',
+    rating: 5,
+    quote: 'Boa professora excelente atenciosa ambiente muito bom',
+  },
+  {
+    name: 'Lourdes Okawa',
+    rating: 5,
+    quote: 'Excelente profissional. Recomendo.',
+    excerpt: true,
+  },
+  {
+    name: 'Fabiana Bannwart',
+    rating: 5,
+    quote: 'Perfeito 👏👏👏',
+    role: 'Fundadora do estúdio',
+  },
+]
 
 export const faqs = [
   {
     question: 'Como agendo uma aula?',
-    answer: 'Toque em “Agendar pelo WhatsApp” e diga se você tem interesse em Pilates ou treinamento funcional. A equipe confirma os horários disponíveis com você.',
+    answer: 'Toque em “Agendar pelo WhatsApp” e diga se você tem interesse em Pilates, treinamento funcional ou reabilitação. A equipe confirma os horários disponíveis com você.',
   },
   {
     question: 'Quais planos do Wellhub e do TotalPass são aceitos?',
@@ -84,7 +167,7 @@ export const faqs = [
   },
   {
     question: 'Onde fica o estúdio?',
-    answer: `Na ${locations[0].address}, Vila São Geraldo, em São Paulo. Use o botão “Como chegar” na seção Localização para abrir o endereço no Google Maps.`,
+    answer: `Na ${locations[0].address}, Vila São Geraldo, na Penha, em São Paulo. Use o botão “Como chegar” na seção Localização para abrir o endereço no Google Maps.`,
   },
   {
     question: 'O que devo informar se for minha primeira aula?',
@@ -102,6 +185,6 @@ export function whatsappLink(number, message) {
 }
 
 export function mapsLink(location) {
-  const address = `${location.address}, ${location.name}, ${studio.city} - ${studio.state}`
+  const address = `${location.address}, ${location.name}, ${studio.district}, ${studio.city} - ${studio.state}`
   return `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: address })}`
 }

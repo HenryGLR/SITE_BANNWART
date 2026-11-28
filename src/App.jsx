@@ -1,14 +1,17 @@
-import { AudioLines, CircleCheck, Clock, Dumbbell, Image, Instagram, MapPin, MessageCircle, Navigation } from 'lucide-react'
+import { AudioLines, CircleCheck, Clock, Dumbbell, HeartPulse, Image, Instagram, MapPin, Navigation } from 'lucide-react'
 import { showContentPreview } from './contentPreview.js'
-import { locations, mapsLink, modalities, navigation, photos, pilatesVideo, studio, whatsappLink } from './data.js'
-import { Brand, ContactLink, Eyebrow, Photo } from './components/Shared.jsx'
-import { Header } from './components/Header.jsx'
+import { assetUrl } from './assetUrl.js'
+import { founder, locations, mapsLink, modalities, photos, pilatesVideo, studio } from './data.js'
+import { hasWhatsApp, studioWhatsApp } from './siteLinks.js'
+import { ContactLink, Eyebrow, Photo } from './components/Shared.jsx'
+import { SiteLayout } from './components/SiteLayout.jsx'
+import { StudioTour } from './components/StudioTour.jsx'
 import { Gallery } from './components/Gallery.jsx'
 import { Faq } from './components/Faq.jsx'
+import { Testimonials } from './components/Testimonials.jsx'
 import { PilatesVideo } from './components/PilatesVideo.jsx'
 
-const studioWhatsApp = whatsappLink(studio.whatsapp, 'Olá! Gostaria de agendar uma aula na Bannwart Studio.')
-const hasWhatsApp = studioWhatsApp || locations.some(({ whatsapp }) => whatsappLink(whatsapp, 'Olá!'))
+const modalityIcons = { pilates: AudioLines, funcional: Dumbbell, reabilitacao: HeartPulse }
 
 function Hero() {
   return (
@@ -16,9 +19,9 @@ function Hero() {
       <section id="inicio" className="hero" aria-labelledby="hero-title">
         <div className="wrap hero-inner">
           <div className="hero-copy">
-            <Eyebrow>Pilates e treinamento funcional</Eyebrow>
+            <Eyebrow>Pilates na {studio.district} desde {studio.since}</Eyebrow>
             <h1 id="hero-title">Movimento,<br />equilíbrio e<br /><em>qualidade de vida.</em></h1>
-            <p className="hero-description">Cuide do corpo e do seu bem-estar com Pilates e treinamento funcional em São Paulo.</p>
+            <p className="hero-description">Aulas de Pilates pelo método original, treinamento funcional e atendimento em reabilitação na Penha, em São Paulo.</p>
             <div className="hero-actions">
               <ContactLink />
               <a className="text-link hero-units" href="#unidades">Veja como chegar</a>
@@ -73,10 +76,13 @@ function About() {
         <div className="about-copy">
           <Eyebrow>Sobre a Bannwart</Eyebrow>
           <h2 id="about-title">Um espaço para se mover <em>no seu ritmo.</em></h2>
-          <p>A Bannwart Studio reúne Pilates e treinamento funcional na Vila São Geraldo, em São Paulo.</p>
-          <p>O convite é fazer do movimento um momento de cuidado com o corpo, no seu próprio ritmo.</p>
+          <p>A Bannwart Studio está na {studio.district}, em São Paulo, desde {studio.since}. São mais de 12 anos de estúdio de Pilates.</p>
+          <p>As aulas seguem o método original de Pilates. O espaço também oferece treinamento funcional e atendimento em reabilitação.</p>
           {studio.differentials.length > 0 && <ul>{studio.differentials.map((item) => <li key={item}>{item}</li>)}</ul>}
-          <a className="text-link" href="#modalidades">Explore as modalidades</a>
+          <div className="about-actions">
+            <a className="text-link" href={assetUrl(`/${founder.path}`)}>Conheça a fundadora</a>
+            <a className="text-link" href="#visita">Veja o estúdio por dentro</a>
+          </div>
         </div>
       </div>
     </section>
@@ -91,9 +97,9 @@ function Modalities() {
           <Eyebrow>Modalidades</Eyebrow>
           <h2 id="modalities-title">Escolha como <em>se mover.</em></h2>
         </div>
-        <div className="two-columns">
+        <div className="modalities-grid">
           {modalities.map(({ id, name, description, photo }) => {
-            const Icon = id === 'pilates' ? AudioLines : Dumbbell
+            const Icon = modalityIcons[id]
             return (
               <article key={id} id={id} className="modality-card">
                 <Photo photo={photo} sizes="(max-width: 700px) 100vw, 48vw" />
@@ -136,7 +142,7 @@ function Locations() {
                 <div className="location-body">
                   <div className="card-icon"><MapPin size={23} aria-hidden="true" /></div>
                   <h3>{name}</h3>
-                  <address>{address}<br />São Paulo, SP</address>
+                  <address>{address}<br />{studio.district}, {studio.city} – {studio.state}</address>
                   {hours.length > 0 && <p className="location-hours"><Clock size={17} aria-hidden="true" /><span>{hours.join(' · ')}</span></p>}
                   {!hours.length && showContentPreview && <p className="location-hours"><Clock size={17} aria-hidden="true" /> Horários a confirmar</p>}
                   {modalities.length > 0 && <p>{modalities.join(' · ')}</p>}
@@ -187,45 +193,20 @@ function Contact() {
   )
 }
 
-function Footer() {
-  return (
-    <footer className="site-footer">
-      <div className="wrap">
-        <div className="footer-inner">
-          <Brand />
-          <nav aria-label="Navegação do rodapé">
-            {navigation.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
-          </nav>
-          {studio.instagram && <a className="icon-button" href={studio.instagram} target="_blank" rel="noopener noreferrer" aria-label="Bannwart Studio no Instagram"><Instagram aria-hidden="true" /></a>}
-        </div>
-        <p>© Bannwart Studio. Todos os direitos reservados.</p>
-      </div>
-      {hasWhatsApp && (
-        <a className="floating-contact" href={studioWhatsApp || '#contato'} target={studioWhatsApp ? '_blank' : undefined} rel={studioWhatsApp ? 'noopener noreferrer' : undefined} aria-label="Agendar pelo WhatsApp">
-          <MessageCircle size={25} aria-hidden="true" />
-        </a>
-      )}
-    </footer>
-  )
-}
-
 export default function App() {
   return (
-    <>
-      <a className="skip-link" href="#main">Ir para o conteúdo</a>
-      <Header />
-      <main id="main" tabIndex={-1}>
-        <Hero />
-        <Benefits />
-        <About />
-        <Modalities />
-        <PilatesVideo />
-        <Locations />
-        <Gallery />
-        <Faq />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <SiteLayout isHome>
+      <Hero />
+      <Benefits />
+      <About />
+      <Modalities />
+      <PilatesVideo />
+      <StudioTour />
+      <Locations />
+      <Gallery />
+      <Testimonials />
+      <Faq />
+      <Contact />
+    </SiteLayout>
   )
 }

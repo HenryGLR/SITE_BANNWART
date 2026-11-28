@@ -1,9 +1,9 @@
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import App from './App.jsx'
+import { SitePage } from './SitePage.jsx'
 import './styles/site.css'
 
 const root = document.getElementById('root')
-const app = <App />
+const app = <SitePage page={root.dataset.page} />
 
 if (root.firstElementChild) hydrateRoot(root, app)
 else createRoot(root).render(app)

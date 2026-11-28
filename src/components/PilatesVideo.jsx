@@ -1,12 +1,11 @@
 import { Video } from 'lucide-react'
-import { assetUrl } from '../assetUrl.js'
 import { showContentPreview } from '../contentPreview.js'
 import { photos, pilatesVideo } from '../data.js'
 import { Eyebrow, Photo } from './Shared.jsx'
+import { VideoPlayer } from './VideoPlayer.jsx'
 
 export function PilatesVideo() {
   if (!pilatesVideo.src && !showContentPreview) return null
-  const videoUrl = assetUrl(pilatesVideo.src)
 
   return (
     <section id="demonstracao" className="section pilates-video" aria-labelledby="video-title">
@@ -18,20 +17,7 @@ export function PilatesVideo() {
         </div>
         <div>
           {pilatesVideo.src ? (
-            <video
-              className="video-frame"
-              aria-labelledby="video-title"
-              src={videoUrl}
-              poster={assetUrl(pilatesVideo.poster) || undefined}
-              controls
-              playsInline
-              preload="none"
-              width="1280"
-              height="720"
-            >
-              {pilatesVideo.captions && <track kind="captions" src={assetUrl(pilatesVideo.captions)} srcLang="pt-BR" label="Português (Brasil)" default />}
-              <a href={videoUrl}>Abrir o vídeo de Pilates</a>
-            </video>
+            <VideoPlayer video={pilatesVideo} titleId="video-title" />
           ) : (
             <figure className="video-frame video-preview">
               <Photo photo={photos.pilates} sizes="(max-width: 780px) 100vw, 55vw" />
